@@ -1,0 +1,206 @@
+/*-- scss:defaults --*/
+
+$body-bg: #202426;
+$body-color: #f3f4f4;
+$link-color: #70d8d1;
+$presentation-heading-color: #f7f7f5;
+$presentation-font-size-root: 34px;
+$font-family-sans-serif: "Aptos", "Segoe UI", Arial, sans-serif;
+$presentation-heading-font: "Aptos Display", "Segoe UI", Arial, sans-serif;
+$presentation-heading-font-weight: 650;
+$presentation-heading-text-transform: none;
+
+/*-- scss:rules --*/
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  box-sizing: border-box;
+}
+
+.reveal h1,
+.reveal h2 {
+  letter-spacing: -0.025em;
+}
+
+.reveal h2 {
+  font-size: 1.35em;
+  margin-bottom: 0.65em;
+  padding-bottom: 0.18em;
+  border-bottom: 3px solid #4ecdc4;
+}
+
+.reveal #title-slide h1,
+.reveal .title-slide h1 {
+  max-width: 1100px;
+  font-size: 2.05em;
+  line-height: 1.02;
+  margin-top: 1.35em;
+}
+
+.reveal #title-slide .subtitle,
+.reveal .title-slide .subtitle {
+  color: #9fe6e1;
+  font-size: 1.05em;
+  margin-top: 0.55em;
+}
+
+.reveal #title-slide .author,
+.reveal #title-slide .date,
+.reveal .title-slide .author,
+.reveal .title-slide .date {
+  color: #c4cbce;
+}
+
+.reveal p,
+.reveal li {
+  line-height: 1.28;
+}
+
+.reveal li + li {
+  margin-top: 0.35em;
+}
+
+.kicker {
+  color: #70d8d1;
+  font-size: 0.58em;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 0.55em;
+}
+
+.boundary,
+.accent-line {
+  border-left: 7px solid #4ecdc4;
+  padding: 0.35em 0 0.35em 0.75em;
+  margin-top: 1em;
+  font-weight: 600;
+}
+
+.big-claim {
+  font-size: 1.55em;
+  line-height: 1.16;
+  max-width: 1250px;
+  margin: 1.25em auto 0.8em 0;
+}
+
+.big-claim.compact {
+  font-size: 1.05em;
+  margin-top: 1.05em;
+  padding-top: 0.8em;
+  border-top: 1px solid #526066;
+}
+
+.big-number {
+  color: #70d8d1;
+  font-size: 1.4em;
+  font-weight: 750;
+  line-height: 1.1;
+  margin-top: 1.25em;
+}
+
+.risk-line {
+  color: #ffcf66;
+  font-size: 1.15em;
+  font-weight: 700;
+  margin-top: 0.55em;
+}
+
+.scenario,
+.action {
+  min-height: 310px;
+  padding: 0.25em 0.8em 0.25em 0.9em;
+}
+
+.scenario {
+  border-left: 7px solid #ffb454;
+}
+
+.action {
+  border-left: 7px solid #4ecdc4;
+}
+
+.scenario > p:first-child,
+.action > p:first-child {
+  font-size: 1.02em;
+  margin-top: 0;
+}
+
+.source {
+  color: #aab4b8;
+  font-size: 0.48em;
+  line-height: 1.25;
+  margin-top: 1em;
+}
+
+.contact {
+  color: #aab4b8;
+  font-size: 0.62em;
+  margin-top: 2.2em;
+}
+
+.discussion {
+  border-left: 7px solid #4ecdc4;
+  font-size: 1.05em;
+  padding: 0.45em 0 0.45em 0.8em;
+  margin: 1.05em 0;
+}
+
+.priority-list {
+  font-size: 0.9em;
+}
+
+.reveal table {
+  width: 100%;
+  font-size: 0.62em;
+  border-collapse: collapse;
+}
+
+.reveal table th {
+  color: #9fe6e1;
+  border-bottom: 2px solid #4ecdc4;
+  font-weight: 700;
+}
+
+.reveal table td,
+.reveal table th {
+  padding: 0.42em 0.5em;
+  vertical-align: top;
+}
+
+.reveal table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.reveal code {
+  color: #ffcf66;
+}
+
+.reveal .mermaid {
+  margin-top: -0.25em;
+}
+
+.reveal .mermaid svg {
+  max-height: 610px !important;
+}
+
+.smaller {
+  font-size: 0.86em;
+}
+
+.opening .boundary {
+  margin-top: 1.25em;
+}
+
+.closing .big-claim {
+  max-width: 1320px;
+}
+
+@media print {
+  .reveal .slide-number {
+    display: none;
+  }
+}

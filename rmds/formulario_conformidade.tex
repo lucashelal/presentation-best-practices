@@ -1,0 +1,216 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[margin=2cm]{geometry}
+\definecolor{navyufma}{HTML}{1B2A4A}
+\definecolor{papel}{HTML}{FBFAF7}
+\definecolor{ambar}{HTML}{B8792A}
+\definecolor{vermelho}{HTML}{8B2E2E}
+\definecolor{verde}{HTML}{2E6B3E}
+\definecolor{cinzaborda}{HTML}{DDD9D0}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[R]{\small\color{gray} UFMA \textperiodcentered\ PPGSC \textperiodcentered\ Departamento de Saúde Pública \textperiodcentered\ Coortes de Nascimento de São Luís}
+\titleformat{\section}{\normalfont\large\bfseries\color{navyufma}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\bfseries\color{navyufma}}{}{0em}{}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{\vspace{-2.5em}}
+
+\begin{document}
+
+\begin{flushleft}
+\textcolor{ambar}{\textbf{\small DATA-PROCESS-A0001}}
+\end{flushleft}
+
+\begin{center}
+{\LARGE \textbf{Formulário de Conformidade de Integração de Dados Brutos ao Banco Canônico}}
+\end{center}
+
+\vspace{0.3cm}
+
+\noindent
+
+\textcolor{cinzaborda}{\rule{\linewidth}{0.5pt}}
+\vspace{0.3cm}
+
+\textbf{Coorte:} São Luís 1997/98 \hfill **Coordenador:** Carolina Abreu
+de Carvalho
+
+\textbf{Analista/Responsável:} Lucas Helal
+
+\textbf{Local:} São Luís - MA \hfill **Data:** 26/07/2026
+
+\textbf{Número:} 001
+
+\colorbox{vermelho}{\textcolor{white}{\textbf{\small \MakeUppercase{secreto}}}}
+
+\vspace{0.4cm}
+
+\section{Ações realizadas}\label{auxe7uxf5es-realizadas}
+
+Descreva aqui as ações realizadas neste processo de integração dos dados
+brutos ao banco canônico.
+
+\section{Metadados}\label{metadados}
+
+\begin{longtable}[t]{ll}
+\toprule
+Tipo & Caminho\\
+\midrule
+\cellcolor{gray!10}{Script} & \cellcolor{gray!10}{scripts/01\_tratamento\_bruto.R}\\
+Dataset bruto & datasets/raw/actigrafia\_bruta.csv\\
+\cellcolor{gray!10}{Dataset processado} & \cellcolor{gray!10}{datasets/processed/actigrafia\_canonico.csv}\\
+Relatório & relatorios/relatorio\_tratamento.Rmd\\
+\bottomrule
+\end{longtable}
+
+\section{Chaves SHA-256}\label{chaves-sha-256}
+
+\begin{longtable}[t]{l>{}l}
+\toprule
+Item & Chave SHA-256\\
+\midrule
+\cellcolor{gray!10}{actigrafia\_bruta.csv} & \ttfamily{\cellcolor{gray!10}{cole\_aqui\_o\_hash\_ou\_calcule\_com\_digest()}}\\
+\bottomrule
+\end{longtable}
+
+\section{Identificação}\label{identificauxe7uxe3o}
+
+Este processo foi conduzido sob a requisição número \textbf{2026-0042} e
+gerou os seguintes outputs:
+
+\begin{longtable}[t]{ll}
+\toprule
+Output & Numero\\
+\midrule
+\cellcolor{gray!10}{Dataset canônico atualizado} & \cellcolor{gray!10}{v3.2}\\
+Relatório de conformidade & REL-014\\
+\bottomrule
+\end{longtable}
+
+Períodos de execução:
+
+\begin{longtable}[t]{ll}
+\toprule
+Tarefa & Data/hora\\
+\midrule
+\cellcolor{gray!10}{Tratamento dos dados brutos} & \cellcolor{gray!10}{25/07/2026 09:00}\\
+Validação e checksum & 25/07/2026 14:30\\
+\cellcolor{gray!10}{Incorporação ao banco canônico} & \cellcolor{gray!10}{26/07/2026 10:00}\\
+\bottomrule
+\end{longtable}
+
+\noindent
+
+\textcolor{cinzaborda}{\rule{\linewidth}{0.5pt}}
+\vspace{0.2cm}
+
+Relatório gerado por \textbf{Lucas Helal} em 26/07/2026 10:15, assinado
+com a hash SHA-256:
+
+\begin{tcolorbox}[colback=papel, colframe=ambar, dash pattern=on 3pt off 2pt, boxrule=0.7pt, arc=1pt]
+\small\ttfamily cde5ceb9f564a4a7331cc2b93820a8ef01be87e794546158576ef689efa026d2
+\end{tcolorbox}
+
+\textbf{Nome:} Lucas Helal
+
+\textbf{Função:} Pesquisador externo / pós-doutorando
+
+\textbf{Departamento:} Departamento de Saúde Pública
+
+\textbf{Email institucional:}
+\href{mailto:lucas.helal@ufma.br}{\nolinkurl{lucas.helal@ufma.br}}
+
+\textbf{Assinatura (.gov.br ou Acrobat PDF):} \underline{\hspace{6cm}}
+
+\vspace{0.6cm}
+\begin{center}
+\small\color{gray} Documento gerado a partir deste Rmd. Registro de custódia — não substitui assinatura formal quando exigida pelo POP correspondente.
+\end{center}
+
+\end{document}

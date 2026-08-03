@@ -1,0 +1,10 @@
+description,variable,measurement_unit,allowed_values,full_description
+ID do participante,w0_id_a,numeric,000 - 1000,Identificador único do participante no estudo
+Sexo do recém-nascido,w0_sexorn_q,factor,"1 = masculino, 2 = feminino","Sexo do recém-nascido, sendo 1 para masculino e 2 para feminino"
+Idade gestacional em semanas,w0_gest_idade_q,numeric,0 - 42,"Idade gestacional em semanas, medida a partir da data da última menstruação ou por ultrassonografia"
+Peso ao nascer em gramas,w0_nasc_peso_e,numeric,500 - 5000,"Peso ao nascer em gramas, medido na primeira hora após o nascimento"
+Tipo de parto,w0_parto_tipo_q,factor,"1 = vaginal, 2 = cesárea","Tipo de parto, sendo 1 para vaginal e 2 para cesárea"
+Apgar no 1º minuto,w0_apgar1_q,numeric,0 - 10,"Apgar no 1º minuto, pontuação de 0 a 10, avaliada pelo profissional de saúde"
+Apgar no 5º minuto,w0_apgar5_q,numeric,0 - 10,"Apgar no 5º minuto, pontuação de 0 a 10, avaliada pelo profissional de saúde"
+Escolaridade da mãe em anos,w0_mae_escol_q,numeric,1-10,"Escolaridade da mãe em anos completos de estudo, medida no momento do parto"
+Idade da mãe em anos,w0_mae_idade_q,numeric,14 - 45,"Idade da mãe em anos completos, medida no momento do parto"

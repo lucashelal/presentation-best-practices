@@ -1,0 +1,377 @@
+---
+title: "Governança de dados em coortes longitudinais"
+subtitle: "Do instrumento ao dataset canônico"
+author: "Lucas Helal"
+date: today
+date-format: "DD/MM/YYYY"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [night, governanca_coortes.scss]
+    slide-number: "c/t"
+    transition: fade
+    background-transition: fade
+    navigation-mode: linear
+    controls: true
+    progress: true
+    center-title-slide: false
+    width: 1600
+    height: 900
+    margin: 0.07
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+## Esta conversa não é uma auditoria {.opening}
+
+::: notes
+Enquadramento: deixar claro desde o início que a base é literatura publicada, não avaliação de processos locais. Os exemplos usam uma coorte inteiramente fictícia: a Coorte de Vale Verde.
+:::
+
+::: kicker
+Ponto de partida
+:::
+
+Esta apresentação combina **literatura publicada** com uma **coorte simulada** para construir vocabulário comum e controles aplicáveis.
+
+::: boundary
+Não descreve, nem avalia, processos atualmente existentes.
+:::
+
+## Ao final, devemos conseguir responder quatro perguntas
+
+1.  **Por que** a proveniência se perde ao longo do tempo?
+2.  **Onde** o pipeline fica vulnerável?
+3.  **Como** reconhecer falhas recorrentes?
+4.  **Quais controles** devem ser priorizados?
+
+::: notes
+Apresente as quatro perguntas como roteiro lógico, não como agenda burocrática.
+:::
+
+## O risco documental cresce a cada nova onda
+
+::::::: columns
+::: {.column width="56%"}
+Coortes longitudinais acumulam:
+
+- décadas de dados;
+- instrumentos e versões sucessivas;
+- equipes e fornecedores diferentes;
+- transformações difíceis de reconstruir.
+:::
+
+::::: {.column width="44%"}
+::: big-number
+tempo + ondas + pessoas
+:::
+
+::: risk-line
+= mais pontos de ruptura
+:::
+:::::
+:::::::
+
+::: source
+Referencial: princípios FAIR e literatura sobre frameworks de governança de dados.
+:::
+
+::: notes
+O risco de erosão documental é estrutural. Não deve ser apresentado como falta de cuidado individual.
+:::
+
+## O valor científico depende da reconstrução da origem
+
+::: big-claim
+Um dado processado só preserva seu valor científico quando sua **proveniência pode ser reconstruída**.
+:::
+
+Instrumento → evento de coleta → registro bruto → transformação → controle → versão canônica
+
+::: notes
+Esta é a tese central. Pausar após a frase principal e percorrer verbalmente a cadeia apresentada abaixo dela.
+:::
+
+## O pipeline tem oito pontos de controle
+
+```{mermaid}
+%%| fig-width: 13
+%%| fig-height: 6.5
+flowchart TB
+    subgraph L1[" "]
+      direction LR
+      A["1  Instrumento"] --> B["2  Coleta"] --> C["3  Entrada"] --> D["4  Processamento"]
+    end
+    subgraph L2[" "]
+      direction LR
+      E["5  Qualidade"] --> F["6  Incorporação"] --> G["7  Documentação"] --> H["8  Acesso"]
+    end
+    D --> E
+
+    classDef etapa fill:#25333a,stroke:#4ecdc4,color:#f4f4f4,stroke-width:2px;
+    class A,B,C,D,E,F,G,H etapa;
+    style L1 fill:transparent,stroke:transparent
+    style L2 fill:transparent,stroke:transparent
+```
+
+::: notes
+Este é o mapa da apresentação. As vinhetas seguintes retomam cinco dos oito pontos em que a perda de rastreabilidade tende a produzir maior dano.
+:::
+
+## Vale Verde torna o problema concreto
+
+::: kicker
+Coorte inteiramente fictícia
+:::
+
+| Onda | Momento                       | Instrumento | Fonte      |
+|:----:|-------------------------------|:-----------:|------------|
+|  W0  | Elegibilidade e consentimento |    VV-00    | Gestante   |
+|  W1  | Linha de base pré-natal       |    VV-01    | Gestante   |
+|  W2  | Parto e período perinatal     |    VV-02    | Prontuário |
+|  W3  | Seguimento aos 6 meses        |    VV-03    | Cuidador   |
+|  W4  | Seguimento aos 12 meses       |    VV-04    | Cuidador   |
+|  W5  | Seguimento aos 24 meses       |    VV-05    | Cuidador   |
+
+::: source
+O desenho modular reproduz uma estrutura comum a coortes de nascimento publicadas; nenhum dado apresentado é real.
+:::
+
+## Um único campo sustenta a interpretação correta
+
+::: kicker
+Instrumento VV-04 · seguimento de 12 meses
+:::
+
+| Campo                         | Domínio                       | Obrigatório |
+|-------------------------------|-------------------------------|:-----------:|
+| `vv04_id_participante`        | ID persistente iniciado em W0 |     sim     |
+| `vv04_data_coleta`            | AAAA-MM-DD                    |     sim     |
+| `vv04_peso_kg`                | 3,0–20,0 kg                   |     sim     |
+| `vv04_aleitamento_status`     | domínio categórico vigente    |     sim     |
+| `vv04_marco_motor_senta`      | 0/1                           |     sim     |
+| **`vv04_versao_instrumento`** | **ex.: v2.1**                 |   **sim**   |
+
+::: accent-line
+Sem a versão do instrumento, o significado do valor pode se tornar ambíguo.
+:::
+
+::: notes
+O campo de versão é o gancho da primeira vinheta. Destacar que metadado não é ornamento: ele participa da interpretação do valor observado.
+:::
+
+## 1 · Instrumento: a categoria mudou, o registro não
+
+::::::: columns
+:::: {.column width="49%"}
+::: scenario
+**Falha simulada**
+
+O VV-04 passa de v2.1 para v2.2. O domínio de aleitamento cresce de três para cinco categorias, mas registros e dicionário não guardam a versão usada.
+:::
+
+**Consequência:** códigos iguais podem passar a representar conceitos diferentes.
+::::
+
+:::: {.column width="51%"}
+::: action
+**Controle exigido**
+
+1.  SOP de versionamento;
+2.  número formal do instrumento;
+3.  dicionário sincronizado;
+4.  versão obrigatória em cada registro.
+:::
+::::
+:::::::
+
+::: source
+Base conceitual: literatura sobre frameworks de governança e controle formal de metadados.
+:::
+
+## 3 · Entrada: o erro deveria morrer na origem
+
+::::::: columns
+:::: {.column width="49%"}
+::: scenario
+**Falha simulada**
+
+`vv04_peso_kg = 35,0` é digitado, embora o domínio admissível seja 3–20 kg. O valor chega ao processamento sem alerta ou confirmação.
+:::
+
+**Consequência:** a limpeza posterior precisa adivinhar o que ocorreu.
+::::
+
+:::: {.column width="51%"}
+::: action
+**Controle exigido**
+
+- validação de domínio em tempo real;
+- dupla entrada para campos críticos, quando aplicável;
+- resolução documentada de discrepâncias.
+:::
+::::
+:::::::
+
+::: source
+Base conceitual: SOPs publicados de recrutamento, coleta e gestão de dados em coortes.
+:::
+
+## 4 · Processamento: transformar também é produzir dado
+
+::::::: columns
+:::: {.column width="49%"}
+::: scenario
+**Falha simulada**
+
+Um script harmoniza `vv04_aleitamento_status` entre v2.1 e v2.2, mas não registra quantos valores foram alterados nem identifica os arquivos de entrada e saída.
+:::
+
+**Consequência:** o resultado existe, mas a transformação não é auditável.
+::::
+
+:::: {.column width="51%"}
+::: action
+**Controle exigido**
+
+- código versionado;
+- log de exclusões e recodificações;
+- contagem de registros afetados;
+- SHA-256 antes e depois.
+:::
+::::
+:::::::
+
+::: source
+Base conceitual: trilha de auditoria e reprodutibilidade computacional.
+:::
+
+## 6 · Incorporação: “FINAL_v3” não é governança
+
+::::::: columns
+:::: {.column width="49%"}
+::: scenario
+**Falha simulada**
+
+`profile_vv_12m_FINAL_v3.csv` substitui o arquivo anterior. Não existe registro de promoção ao canônico nem histórico recuperável.
+:::
+
+**Consequência:** análises podem usar versões diferentes sem perceber.
+::::
+
+:::: {.column width="51%"}
+::: action
+**Controle exigido**
+
+- fonte canônica explicitamente definida;
+- versão imutável a cada liberação;
+- manifesto de incorporação;
+- proibição de sobrescrita destrutiva.
+:::
+::::
+:::::::
+
+::: source
+Base conceitual: single source of truth e versionamento de datasets em pesquisa colaborativa.
+:::
+
+## 8 · Acesso: compartilhar exige decisão formal
+
+::::::: columns
+:::: {.column width="49%"}
+::: scenario
+**Falha simulada**
+
+Um extrato com variável sensível é enviado por e-mail a um colaborador externo, sem autorização registrada ou termo de compromisso.
+:::
+
+**Consequência:** perde-se o controle sobre finalidade, cópia e responsabilidade.
+::::
+
+:::: {.column width="51%"}
+::: action
+**Controle exigido**
+
+- comitê ou responsável pelo acesso;
+- base legal e finalidade documentadas;
+- termo de compromisso;
+- ambiente de transferência controlado.
+:::
+::::
+:::::::
+
+::: source
+Base conceitual: acesso gerenciado, LGPD, METADAC e framework Five Safes.
+:::
+
+## Cada risco deve terminar em um artefato verificável
+
+| Ponto         | Controle prioritário     | Evidência produzida                 |
+|------------------------|------------------------|------------------------|
+| Instrumento   | Versionamento formal     | número + dicionário + metadado      |
+| Entrada       | Validação precoce        | log de discrepância                 |
+| Processamento | Transformação rastreável | código + log + checksums            |
+| Incorporação  | Promoção controlada      | manifesto + versão imutável         |
+| Acesso        | Autorização gerenciada   | decisão + termo + registro de envio |
+
+::: accent-line
+Se o controle não deixa evidência, ele depende apenas da memória de quem o executou.
+:::
+
+::: notes
+Este é o ponto natural para conectar mnemônicos próprios, como DRAFT ou CODEX, deixando claro que são propostas de operacionalização e não componentes do referencial publicado.
+:::
+
+## A prioridade é fechar primeiro as rupturas irreversíveis
+
+::: priority-list
+1.  **Identificar** instrumentos, eventos e versões.
+2.  **Preservar** bruto, código e produtos intermediários.
+3.  **Registrar** a promoção ao dataset canônico.
+4.  **Controlar** quem recebe qual versão e para qual finalidade.
+:::
+
+::: {.big-claim .compact}
+Governança útil não é produzir mais papel. É tornar cada decisão importante **verificável e reversível**.
+:::
+
+## Duas perguntas para decisão
+
+::: discussion
+**1. Em qual etapa uma ruptura causaria hoje o dano mais difícil de reparar?**
+:::
+
+::: discussion
+**2. O que já existe informalmente e precisa apenas virar procedimento e evidência?**
+:::
+
+::: notes
+Evitar abrir a discussão com uma pergunta genérica. As duas perguntas acima direcionam o grupo para risco e viabilidade.
+:::
+
+## A pergunta que o sistema precisa responder {.closing}
+
+::: big-claim
+De onde veio este valor, o que aconteceu com ele e quem autorizou seu uso?
+:::
+
+Se essa resposta puder ser reconstruída, existe uma cadeia de custódia.
+
+::: contact
+Lucas Helal · contato: **\[PREENCHER\]**
+:::
+
+## Referências essenciais {.smaller}
+
+- Wilkinson, M. D. et al. (2016). *The FAIR Guiding Principles for scientific data management and stewardship*. Scientific Data.
+- Otto, B. (2011). Referência sobre organização e governança de dados — completar conforme a edição utilizada.
+- *Systematic analysis of data governance frameworks* (2025). Management Review Quarterly — completar autores, volume e DOI.
+- METADAC. Infraestrutura de governança para acesso gerenciado a dados de coortes — completar referência utilizada.
+- Five Safes Framework. Referência adotada pela UK Longitudinal Linkage Collaboration — completar documento institucional utilizado.
+
+::: notes
+As referências incompletas foram mantidas explicitamente marcadas para evitar inventar autores, DOI ou edição. Substituir pelos registros bibliográficos efetivamente utilizados antes da circulação final.
+:::

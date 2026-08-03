@@ -1,0 +1,43 @@
+wave_id,wave_description,descriptor_id,descriptor_description
+w0,baseline,a,administrativo
+w0,baseline,d,derivada
+w0,baseline,e,exame
+w0,baseline,l,laboratorio
+w0,baseline,m,medida
+w0,baseline,q,questionario
+w0,baseline,s,sensivel
+w1,follow-up 1,a,administrativo
+w1,follow-up 1,d,derivada
+w1,follow-up 1,e,exame
+w1,follow-up 1,l,laboratorio
+w1,follow-up 1,m,medida
+w1,follow-up 1,q,questionario
+w1,follow-up 1,s,sensivel
+w2,follow-up 2,a,administrativo
+w2,follow-up 2,d,derivada
+w2,follow-up 2,e,exame
+w2,follow-up 2,l,laboratorio
+w2,follow-up 2,m,medida
+w2,follow-up 2,q,questionario
+w2,follow-up 2,s,sensivel
+w3,follow-up 3,a,administrativo
+w3,follow-up 3,d,derivada
+w3,follow-up 3,e,exame
+w3,follow-up 3,l,laboratorio
+w3,follow-up 3,m,medida
+w3,follow-up 3,q,questionario
+w3,follow-up 3,s,sensivel
+w4,follow-up 4,a,administrativo
+w4,follow-up 4,d,derivada
+w4,follow-up 4,e,exame
+w4,follow-up 4,l,laboratorio
+w4,follow-up 4,m,medida
+w4,follow-up 4,q,questionario
+w4,follow-up 4,s,sensivel
+wn,follow-up n,a,administrativo
+wn,follow-up n,d,derivada
+wn,follow-up n,e,exame
+wn,follow-up n,l,laboratorio
+wn,follow-up n,m,medida
+wn,follow-up n,q,questionario
+wn,follow-up n,s,sensivel

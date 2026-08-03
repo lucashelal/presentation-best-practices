@@ -1,0 +1,109 @@
+---
+title: "RPS-DG-13 | Formulário de Rastreabilidade Retrospectiva da Coleta"
+subtitle: "RPS Birth Cohorts Consortium — Coortes de Nascimento de São Luís"
+author: ""
+date: ""
+output:
+  pdf_document:
+    latex_engine: xelatex
+    keep_tex: false
+header-includes:
+  - \usepackage[margin=2cm]{geometry}
+  - \renewcommand{\arraystretch}{1.6}
+  - \usepackage{enumitem}
+  - \pagenumbering{gobble}
+---
+
+<!--
+ORCID responsável: Lucas Helal (0000-0002-6900-7185)
+Log de alterações:
+  v1.0 - 2026-07-30 - criação do formulário RPS-DG-13
+Instruções de uso:
+  1. Rode este script no RStudio/terminal: rmarkdown::render("01_gerar_formulario_rastreabilidade.Rmd")
+  2. Um PDF em branco é gerado -> imprimir ou preencher digitalmente (PDF editável de texto, não formulário interativo)
+  3. Uso: preenchimento RETROSPECTIVO, um formulário por registro/observação (m x n) cuja
+     proveniência (entrevistador/instrumento) não está documentada no banco canônico.
+-->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+\begin{center}
+\Large\textbf{Formulário de Rastreabilidade Retrospectiva da Coleta}\\
+\normalsize RPS-DG-13 --- versão 1.0 --- Coorte de Nascimento de São Luís
+\end{center}
+
+\vspace{4mm}
+\noindent\textbf{Finalidade:} reconstruir, de forma retrospectiva, a origem de uma observação já presente no banco canônico, quando essa informação não foi capturada estruturalmente no momento da coleta. Preencher **um formulário por registro** (ou por lote de registros com a mesma origem, ver Seção D).
+
+\vspace{2mm}
+\hrule
+\vspace{4mm}
+
+## Seção A --- Identificação do Registro no Banco Canônico
+
+\begin{tabular}{p{6.5cm} p{8cm}}
+\textbf{ID do registro (record\_id)} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Onda / evento (wave)} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Nome do banco canônico (arquivo)} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Variável(is) afetada(s)} & \rule{8cm}{0.4pt} \\[3mm]
+\end{tabular}
+
+## Seção B --- Origem da Coleta (o que está sendo reconstruído)
+
+\begin{tabular}{p{6.5cm} p{8cm}}
+\textbf{Entrevistador(a) responsável} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Instrumento/formulário aplicado} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Versão do instrumento} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Data da coleta original} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Local da coleta} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Modo de aplicação} & $\square$ Presencial \quad $\square$ Telefone \quad $\square$ Outro: \rule{3cm}{0.4pt} \\[3mm]
+\end{tabular}
+
+## Seção C --- Fonte da Reconstrução (como você descobriu essa informação)
+
+\begin{tabular}{p{6.5cm} p{8cm}}
+\textbf{Fonte utilizada} & $\square$ Log do RedCap \quad $\square$ Escala de campo \quad $\square$ Relato da equipe \quad $\square$ Outro \\[3mm]
+\textbf{Detalhe da fonte (arquivo, contato, etc.)} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Nível de confiança da reconstrução} & $\square$ Certo \quad $\square$ Provável \quad $\square$ Incerto \\[3mm]
+\end{tabular}
+
+## Seção D --- Registros em Lote (se aplicável)
+
+Se esta reconstrução se aplica a **múltiplos** record\_id com a mesma origem (mesmo entrevistador/instrumento/data), listar abaixo em vez de preencher um formulário por registro:
+
+\vspace{2mm}
+\begin{tabular}{|p{3.5cm}|p{3.5cm}|p{3.5cm}|p{3.5cm}|}
+\hline
+record\_id & record\_id & record\_id & record\_id \\
+\hline
+ & & & \\
+\hline
+ & & & \\
+\hline
+ & & & \\
+\hline
+\end{tabular}
+
+## Seção E --- Responsabilidade e Controle
+
+\begin{tabular}{p{6.5cm} p{8cm}}
+\textbf{Preenchido por} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Cargo/função} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Data do preenchimento retrospectivo} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Revisado/aprovado por (coordenação)} & \rule{8cm}{0.4pt} \\[3mm]
+\textbf{Data da revisão} & \rule{8cm}{0.4pt} \\[3mm]
+\end{tabular}
+
+\vspace{4mm}
+\noindent\textbf{Observações:}
+\vspace{2mm}
+\hrule
+\vspace{6mm}
+\hrule
+\vspace{6mm}
+\hrule
+
+\vspace{6mm}
+\noindent\footnotesize Este formulário deve ser digitalizado e anexado à tabela de proveniência (crosswalk) do banco canônico correspondente, e seu preenchimento registrado no log de amendment do dataset. Documento parte do sistema de governança de dados RPS-DG.

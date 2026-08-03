@@ -1,0 +1,143 @@
+---
+title: "Governança, Sigilo e Integridade de Dados"
+subtitle: "Da Entrevista à Disseminação dos Dados"
+author: "Lucas Helal, MMSc, PhD"
+institute: "Departamento de Saúde Pública / Programa de Pós-Graduação em Saúde Coletiva / UFMA"
+date: today
+format:
+  revealjs:
+    theme: dark
+    transition: slide
+    slide-number: true
+    code-line-numbers: true
+    embed-resources: true
+    scrollable: true
+    width: 1600
+    height: 900
+---
+
+```{r setup}
+#| include: false
+library(pacman)
+p_load(dplyr, gt, here)
+source(here("tabela_governanca_documental.R"))
+```
+
+# Governança de Dados, Documentos e Processos na Pesquisa em Saúde
+## Da Continuidade do Processo e Reprodutibilidade {.center}
+
+---
+
+## A Pergunta de Risco
+
+> *"Se um professor, mestrando ou doutorando, ou assistente de pesquisa, saísse do projeto hoje, o pipeline da governança de dados sobreviveria sozinho?"*
+
+---
+
+### Cenário A: Dependência Individual (Fator Pessoal)
+
+::: {.incremental}
+1. Versionamento de pesquisa inexistente ou manual, dependente do histórico de pessoas.
+2. Scripts e rotinas armazenados em máquinas pessoais (`/Users/aluno/Desktop/`).
+3. Dados em nuvem convencional (Google Drive, Dropbox, etc.) pessoal sem histórico de quem alterou o quê.
+4. Código que não reproduz (quebra) em qualquer outro computador.
+:::
+
+---
+
+### Cenário B: Modelo de Governança no Projeto de Pesquisa
+
+::: {.incremental}
+1. Procedimentos Operacionais Padrão (POPs).
+2. Rotinas institucionais ao longo de todo o pipeline e despersonificadas.
+3. Documentação do marco zero dos dados.
+4. Pipeline reprodutível da coleta, processamento, análise à disseminação (e preservação).
+5. Reprodutibilidade independente de processos.
+6. Rotinas de arquivamento de dados alinhadas às boas práticas em manejo de dados.
+7. Rotinas de processamento de dados alinhadas às boas práticas em pesquisa.
+8. Passagem formal de custódia e continuidade garantida com integridade garantida via hash (`SHA-256`).
+9. Segurança institucional e processos padronizados e auditáveis de disseminação dos dados.
+10. Preservação da memória institucional do projeto de pesquisa (auditável independente do tempo - códigos reprodutíveis legados).
+:::
+
+---
+
+## O Diagnóstico: A Fronteira da Custódia dos Dados
+
+### Origem (Papel ou formulários no REDCap)
+
+#### **USUALMENTE É:**
+
+::: {.incremental}
+* Recebido em estado **"As-Is"** (como está).
+* Sem controle de versão de quem **GEROU** os dados, quem **RECEBEU** os dados, e quem fez **ANÁLISE DE CONFORMIDADE** dos dados antes de prosseguir para o processamento.
+* Possíveis inconsistências da fase de coleta/extração não passíveis de auditoria.
+* **Fronteira:** A responsabilidade do **analista** é dependente de um processo de custódia **FORMAL** do dado coletado (**MARCO ZERO**).
+:::
+
+---
+
+## O QUE FAZER: Boas Práticas na Origem (Parte 1)
+
+::: {.incremental}
+1. **Trava na Origem (REDCap / Fichas)**
+    * Restrições obrigatórias no formulário (*range checks*, campos obrigatórios, máscaras de data/ID).
+
+2. **Atribuição e Metadados de Custódia**
+    * Registrar obrigatoriamente: **ID do Entrevistador**, **ID do Participante** e **Nº de Série do Equipamento** (ex: actígrafo).
+
+3. **Checklist de Fechamento da Entrevista**
+    * Verificação imediata se o arquivo bruto foi extraído com sucesso *antes* de liberar o participante.
+    * Auditorias frequentes de inconsistências e *flags* pela coordenação do projeto por *pessoa designada e treinada para tal*, em um ou mais scripts **padronizados, canônicos e versionados** que devem ser usados de forma *legada*.
+:::
+
+---
+
+## O QUE FAZER: Boas Práticas na Origem (Parte 2)
+
+::: {.incremental}
+4. **Termo de Envio (Handover para a Gestão)**
+    * Preenchimento de formulário com *checksum primário* do dado bruto, contendo os dados primários da estrutura do lote de envio e de amostragem de datasets.
+    * Assinatura em `SHA-256` do arquivo bruto, com registro de quem fez o upload, em repositório seguro, auditável, privado e com controle de acesso versionável.
+    * Log de quem fez o upload e de quem recebeu o dado, contendo as informações de **quem** e **quando** o dado foi recebido, com registro de **hash** do arquivo bruto, em formulário padronizado.
+
+> **OBS:** Todos os formulários internos, daqui em diante, devem ser considerados como formulários preferencialmente eletrônicos em plataforma institucional.
+:::
+
+---
+
+## De volta ao CENÁRIO A: é sobre fator humano e *culture-change* antes de qualquer **aspecto técnico**.
+
+::: {.incremental}
+
+> Cenário típico inicial de projetos de pesquisa em saúde **(não necessariamente o nosso)**:
+
+* Inexistência de procedimentos operacionais padronizados (POPs) para todo o pipeline da pesquisa.
+* Operação de tarefas complexas de fundamentais para o andamento da pesquisa concentrados em indivíduos específicos.
+* Indivíduos responsáveis por processos críticos não necessariamente com conhecimento adequado para tal.
+* Inexistência de cultura de descentralização, repasse de tarefas/delegação adicional/redundância de responsabilidade, despersonalização e educação continuada para equipe de pesquisa.
+* Cultura de aversão à documentações e processos padronizados em nome de suposta burocracia desnecessária, desconfiança, centralização de processos ou atraso no processo.
+:::
+
+---
+
+## O Marco Zero na Prática (Terminal)
+
+Ao receber a pasta do Drive, estabelecemos a impressão digital do dado **antes** de qualquer processamento:
+
+```bash
+# 1. Gerar a assinatura criptográfica (hash SHA-256) do dado bruto
+shasum -a 256 datasets/raw/actigrafia_bruta.csv > MANIFEST_RAW.sha256
+
+# 2. Verificação de integridade no futuro (retorna OK se não foi alterado)
+shasum -a 256 -c MANIFEST_RAW.sha256
+```
+
+---
+
+## Fluxo Documental Completo
+
+```{r}
+#| echo: false
+tabela_governanca
+```
