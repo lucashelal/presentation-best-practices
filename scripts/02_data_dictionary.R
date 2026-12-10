@@ -3,7 +3,7 @@
 #----------------------------------------#  
 
 # load packages
-
+install.packages("pacman")
 pacman::p_load(
   here,       # caminhos relativos
   dplyr,      # manipulação de dados
@@ -69,4 +69,5 @@ if (!dir.exists(here("data", "dictionary"))) {
   dir.create(here("data", "dictionary"))
 }
 
+data_dictionary
 export(data_dictionary, here("data", "dictionary", "data_dictionary.csv"))
